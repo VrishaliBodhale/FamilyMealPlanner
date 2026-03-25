@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meal Planner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="app-card">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Family Planner</p>
+            <h1>Meal Planner</h1>
+            <p class="hero-copy">
+              Plan meals by day, track groceries, keep notes, and build a reusable dish reference.
+            </p>
+          </div>
+          <div class="date-panel">
+            <label class="field">
+              <span>Select Date</span>
+              <input type="date" id="selectedDate" />
+            </label>
+            <p class="date-meta" id="dateMeta"></p>
+          </div>
+        </header>
+
+        <nav class="tabs" aria-label="Planner sections">
+          <button class="tab-button active" data-tab="meals">Meals</button>
+          <button class="tab-button" data-tab="grocery">Grocery Shopping List</button>
+          <button class="tab-button" data-tab="notes">Notes</button>
+          <button class="tab-button" data-tab="master">Master Dish List</button>
+        </nav>
+
+        <p class="status-message" id="statusMessage" aria-live="polite"></p>
+
+        <section class="tab-panel active" data-panel="meals">
+          <form id="mealForm" class="stack">
+            <div class="history-banner" id="historyBanner"></div>
+
+            <section class="meal-group">
+              <div class="group-heading">
+                <h2>Vivaan Breakfast</h2>
+                <p>Two quick breakfast slots for the day.</p>
+              </div>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Item 1</span>
+                  <input id="vivBreakfast" list="suggestions-vivBreakfast" autocomplete="off" />
+                  <datalist id="suggestions-vivBreakfast"></datalist>
+                </label>
+                <label class="field">
+                  <span>Item 2</span>
+                  <input id="vivBreakfastItem2" list="suggestions-vivBreakfastItem2" autocomplete="off" />
+                  <datalist id="suggestions-vivBreakfastItem2"></datalist>
+                </label>
+              </div>
+            </section>
+
+            <section class="meal-group">
+              <div class="group-heading">
+                <h2>Vivaan Tiffin</h2>
+                <p>Main course and salad for tiffin packing.</p>
+              </div>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Main Course</span>
+                  <input id="vivTiffinMainCourse" list="suggestions-vivTiffinMainCourse" autocomplete="off" />
+                  <datalist id="suggestions-vivTiffinMainCourse"></datalist>
+                </label>
+                <label class="field">
+                  <span>Salad</span>
+                  <input id="vivTiffinSalad" list="suggestions-vivTiffinSalad" autocomplete="off" />
+                  <datalist id="suggestions-vivTiffinSalad"></datalist>
+                </label>
+              </div>
+            </section>
+
+            <section class="meal-group">
+              <div class="group-heading">
+                <h2>VrishVivek Meal 1</h2>
+                <p>Shared lunch planning with salad and main course.</p>
+              </div>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Salad</span>
+                  <input id="vrishVivekMeal1Salad" list="suggestions-vrishVivekMeal1Salad" autocomplete="off" />
+                  <datalist id="suggestions-vrishVivekMeal1Salad"></datalist>
+                </label>
+                <label class="field">
+                  <span>Main Course</span>
+                  <input id="vrishVivekMeal1MainCourse" list="suggestions-vrishVivekMeal1MainCourse" autocomplete="off" />
+                  <datalist id="suggestions-vrishVivekMeal1MainCourse"></datalist>
+                </label>
+              </div>
+            </section>
+
+            <section class="meal-group">
+              <div class="group-heading">
+                <h2>Vivaan Snacks</h2>
+                <p>Keep an easy snack handy.</p>
+              </div>
+              <div class="field-grid single-column">
+                <label class="field">
+                  <span>Snack</span>
+                  <input id="vivaanSnacks" list="suggestions-vivaanSnacks" autocomplete="off" />
+                  <datalist id="suggestions-vivaanSnacks"></datalist>
+                </label>
+              </div>
+            </section>
+
+            <section class="meal-group">
+              <div class="group-heading">
+                <h2>VivVrishVivek Dinner</h2>
+                <p>Shared dinner planning for the evening.</p>
+              </div>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Salad</span>
+                  <input id="vivVrishVivekDinnerSalad" list="suggestions-vivVrishVivekDinnerSalad" autocomplete="off" />
+                  <datalist id="suggestions-vivVrishVivekDinnerSalad"></datalist>
+                </label>
+                <label class="field">
+                  <span>Main Course</span>
+                  <input id="vivVrishVivekDinnerMainCourse" list="suggestions-vivVrishVivekDinnerMainCourse" autocomplete="off" />
+                  <datalist id="suggestions-vivVrishVivekDinnerMainCourse"></datalist>
+                </label>
+              </div>
+            </section>
+
+            <div class="actions">
+              <button type="submit" class="primary-button">Save Meals</button>
+              <button type="button" class="secondary-button" id="deleteMealsButton">Delete Meals</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="tab-panel" data-panel="grocery">
+          <div class="panel-toolbar">
+            <label class="field compact-field">
+              <span>Search Grocery Items</span>
+              <input id="grocerySearch" placeholder="Filter by item, quantity, or category" />
+            </label>
+          </div>
+
+          <form id="groceryForm" class="field-grid">
+            <label class="field">
+              <span>Item Name</span>
+              <input id="groceryName" required />
+            </label>
+            <label class="field">
+              <span>Quantity</span>
+              <input id="groceryQuantity" placeholder="e.g. 2 bunches" />
+            </label>
+            <label class="field">
+              <span>Category</span>
+              <input id="groceryCategory" placeholder="Produce, Dairy, Pantry..." />
+            </label>
+            <label class="field checkbox-field">
+              <span>Purchased</span>
+              <input id="groceryPurchased" type="checkbox" />
+            </label>
+            <div class="actions align-end">
+              <button type="submit" class="primary-button">Add Grocery Item</button>
+            </div>
+          </form>
+
+          <div class="list-shell" id="groceryList"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="notes">
+          <div class="stack">
+            <label class="field">
+              <span>Daily Note</span>
+              <textarea id="dailyNote" rows="5" placeholder="Notes for the selected date"></textarea>
+            </label>
+            <label class="field">
+              <span>General Note</span>
+              <textarea id="generalNote" rows="5" placeholder="General planning notes"></textarea>
+            </label>
+            <div class="actions">
+              <button type="button" class="primary-button" id="saveNotesButton">Save Notes</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="tab-panel" data-panel="master">
+          <div class="panel-toolbar">
+            <label class="field compact-field">
+              <span>Search Dishes</span>
+              <input id="masterSearch" placeholder="Filter dishes by name" />
+            </label>
+          </div>
+          <div class="summary-strip" id="masterSummary"></div>
+          <div class="master-list" id="masterDishList"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

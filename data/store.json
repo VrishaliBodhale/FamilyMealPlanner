@@ -1,0 +1,52 @@
+{
+  "mealsByDate": {
+    "2026-03-24": {
+      "vivBreakfast": "Besan chilla",
+      "vivBreakfastItem2": "Banana slices",
+      "vivTiffinMainCourse": "Paneer roll",
+      "vivTiffinSalad": "Cucumber sticks",
+      "vrishVivekMeal1Salad": "Sprout salad",
+      "vrishVivekMeal1MainCourse": "Lemon rice",
+      "vivaanSnacks": "Roasted makhana",
+      "vivVrishVivekDinnerSalad": "Carrot salad",
+      "vivVrishVivekDinnerMainCourse": "Dal khichdi"
+    },
+    "2026-03-25": {
+      "vivBreakfast": "Idli",
+      "vivBreakfastItem2": "Coconut chutney",
+      "vivTiffinMainCourse": "Veg pulao",
+      "vivTiffinSalad": "Apple slices",
+      "vrishVivekMeal1Salad": "Greek salad",
+      "vrishVivekMeal1MainCourse": "Rajma chawal",
+      "vivaanSnacks": "Fruit yogurt",
+      "vivVrishVivekDinnerSalad": "Corn salad",
+      "vivVrishVivekDinnerMainCourse": "Chapati and bhindi"
+    },
+    "2026-03-26": {
+      "vivBreakfast": "Oats porridge",
+      "vivBreakfastItem2": "Berries",
+      "vivTiffinMainCourse": "Paratha wraps",
+      "vivTiffinSalad": "Tomato salad",
+      "vrishVivekMeal1Salad": "Caesar salad",
+      "vrishVivekMeal1MainCourse": "Jeera rice with dal",
+      "vivaanSnacks": "Cheese toast",
+      "vivVrishVivekDinnerSalad": "Beetroot salad",
+      "vivVrishVivekDinnerMainCourse": "Pasta primavera"
+    }
+  },
+  "groceryItems": [
+    {
+      "id": "grocery_1774480071921_rtg073",
+      "name": "Maggie",
+      "quantity": "2",
+      "category": "Pantry",
+      "purchased": false
+    }
+  ],
+  "notes": {
+    "general": "Use seasonal vegetables first and keep Friday dinner light.",
+    "daily": {
+      "2026-03-25": "Prep salad ingredients the night before."
+    }
+  }
+}
